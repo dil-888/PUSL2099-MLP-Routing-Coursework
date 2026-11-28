@@ -4,12 +4,20 @@
 
 **Project:** Intelligent Routing and Decision System  
 **Repository:** PUSL2099-MLP-Routing-Coursework  
-**Document Version:** 0.1  
-**Document Status:** PROVISIONAL — Pending Lecturer and Team Approval  
+**Document Version:** 0.2
+
+**Document Status:** PROVISIONAL — Pending Team Approval and Lecturer Clarification
 **Document Owner:** Member 1  
 **Applicable Members:** All four project members
 
+**Related Documents:**
+
+- [Lecture-Based Technical Review](LECTURE_BASED_TECHNICAL_REVIEW.md)
+- [Revised Development Plan](REVISED_DEVELOPMENT_PLAN.md)
+
 ---
+
+
 
 ## 1. Purpose
 
@@ -24,12 +32,38 @@ Its objectives are to:
 - Support reproducible experiments.
 - Establish common testing and acceptance requirements.
 - Provide a central technical reference for the project.
+- Enable agreed low-risk implementation while awaiting lecturer clarification.
+- Maintain unresolved technical decisions as provisional.
 
 All members should follow the agreed contracts. Changes affecting another member must be communicated and approved before implementation.
 
-This document describes a proposed technical design. It does not replace the official coursework assessment brief.
+### 1.1 Relationship with Supporting Documents
+
+This agreement must be read together with:
+
+- [Lecture-Based Technical Review](LECTURE_BASED_TECHNICAL_REVIEW.md)
+- [Revised Development Plan](REVISED_DEVELOPMENT_PLAN.md)
+
+The Lecture-Based Technical Review provides theoretical justification for the proposed technical approach and identifies unresolved technical decisions.
+
+The Revised Development Plan defines implementation categories, development phases, authorization requirements and team coordination procedures.
+
+The Shared Interface Agreement defines the technical contracts that members must follow during authorized development.
+
+Any inconsistency between these documents must be resolved through team review before the affected implementation begins.
+
+### 1.2 Development Authorization
+
+Following team agreement and establishment of the reviewed documentation baseline, selected low-risk implementation activities may begin without waiting for lecturer clarification.
+
+Experimental implementation must remain provisional, modular and replaceable.
+
+Deferred implementation and final experiments must not begin until the relevant technical decisions, dependencies and authorization requirements have been addressed.
+
+This document describes a proposed technical design. It does not replace the official coursework assessment brief or constitute formal lecturer approval.
 
 ---
+
 
 ## 2. Project Overview
 
@@ -152,7 +186,9 @@ PUSL2099-MLP-Routing-Coursework/
 │   └── tsp_data_100_distance_matrix.csv
 │
 ├── docs/
-│   └── SHARED_INTERFACE_AGREEMENT.md
+│   ├── SHARED_INTERFACE_AGREEMENT.md
+│   ├── LECTURE_BASED_TECHNICAL_REVIEW.md
+│   └── REVISED_DEVELOPMENT_PLAN.md
 │
 ├── src/
 │   ├── __init__.py
@@ -203,7 +239,18 @@ PUSL2099-MLP-Routing-Coursework/
 └── README.md
 ```
 
-This structure represents the proposed completed repository. Not all files currently exist.
+
+This structure represents the proposed completed repository.
+Not all implementation, testing and result files currently exist.
+
+The documentation directory contains:
+
+- `SHARED_INTERFACE_AGREEMENT.md` — Shared technical contracts.
+- `LECTURE_BASED_TECHNICAL_REVIEW.md` — Theoretical justification and provisional technical decisions.
+- `REVISED_DEVELOPMENT_PLAN.md` — Implementation categories, development phases and authorization requirements.
+
+The documentation baseline must be reviewed and agreed upon by the team before authorized implementation begins.
+
 
 ---
 
@@ -1262,9 +1309,32 @@ Validation classification accuracy is the proposed success-rate metric for the c
 
 ---
 
+
 ## 13. Independent Development Agreement
 
-Members may develop their components before other members complete their assigned work.
+Members may develop their assigned components independently without waiting for other members to complete their implementations, subject to the development authorization requirements.
+
+All development activities must follow the implementation categories defined in the Revised Development Plan.
+
+### 13.1 Implementation Categories
+
+| Category | Description | Authorization Requirement |
+|---|---|---|
+| Category A | Low-risk independent implementation | Team agreement and establishment of the reviewed documentation baseline |
+| Category B | Provisional experimental implementation | Team agreement, reviewed documentation baseline and documented experimental scope |
+| Category C | Deferred implementation and final experiments | Relevant technical decisions reviewed, dependencies available and team authorization obtained |
+
+Category A activities may begin without waiting for lecturer clarification once the required team authorization has been obtained.
+
+Category B activities must remain modular, configurable and replaceable if subsequent lecturer feedback or technical findings require changes.
+
+Category C activities must remain deferred until their relevant technical decisions, dependencies, testing requirements and academic risks have been addressed.
+
+The detailed task classification for each member is defined in `REVISED_DEVELOPMENT_PLAN.md`.
+
+### 13.2 Independent Testing Components
+
+Members may use temporary mock components to develop and test their assigned functionality independently.
 
 | Member | Temporary Testing Component |
 |---|---|
@@ -1273,13 +1343,52 @@ Members may develop their components before other members complete their assigne
 | Member 3 | Mock model, loss interface and DataLoaders |
 | Member 4 | Mock datasets, training histories and evaluation results |
 
-Mock components must follow the actual interface contracts.
+Mock components must follow the applicable shared interface contracts.
 
 Mock data must contain valid shapes, data types and routing states.
 
-Mocks must remain within testing infrastructure and must not replace real components in the final system.
+Mock components must remain within testing infrastructure or clearly identified development-only locations.
+
+Mock components must not replace real components in the final system.
 
 Mock experimental results must never be submitted as actual coursework findings.
+
+### 13.3 Independent Development Rules
+
+All members must:
+
+- Work within their assigned responsibilities and feature branches.
+- Follow the authorized implementation scope.
+- Follow the shared function signatures and data contracts.
+- Use mock dependencies when actual dependencies are unavailable.
+- Avoid modifying another member's assigned files without coordination.
+- Develop and execute relevant independent unit tests.
+- Document assumptions, limitations and experimental decisions.
+- Maintain the required AI Tool Use Log.
+- Communicate proposed shared interface changes before implementation.
+
+### 13.4 Dependency Management
+
+The absence of another member's completed implementation must not unnecessarily block authorized independent development.
+
+Temporary dependencies must be replaceable with the actual components during integration.
+
+Any change affecting another member's implementation must follow the Change Management procedure defined in Section 23.
+
+Actual component compatibility must be verified through cross-member interface tests before final integration.
+
+### 13.5 Development Restrictions
+
+Independent development does not authorize members to:
+
+- Treat provisional technical decisions as formally approved.
+- Begin deferred implementation without the required authorization.
+- Change shared interfaces without team coordination and approval.
+- Merge unreviewed changes into the main branch.
+- Present mock or experimental results as final coursework findings.
+- Claim lecturer approval that has not been received.
+
+Independent development must remain consistent with the official coursework assessment brief and subsequent lecturer instructions.
 
 ---
 
@@ -1374,28 +1483,86 @@ These commands apply after the relevant implementations and test files have been
 
 ---
 
-## 15. Integration Order
+## 15. Development and Integration Order
 
-Development may proceed in parallel.
+Development may proceed in parallel, subject to the authorization requirements defined in Section 13 and the Revised Development Plan.
+
+The project must follow the development phases described below.
+
+### 15.1 Phase 0 — Planning and Team Agreement
+
+1. Complete the review of the Shared Interface Agreement.
+2. Review the Lecture-Based Technical Review.
+3. Review the Revised Development Plan.
+4. Resolve outstanding team review concerns.
+5. Update the relevant GitHub Issues.
+6. Obtain team agreement on the authorized development scope.
+7. Merge the reviewed documentation pull request.
+8. Synchronize all feature branches with the approved documentation baseline.
+
+### 15.2 Phase 1 — Low-Risk Independent Implementation
+
+1. Establish the shared configuration and software dependencies.
+2. Begin authorized Category A implementation.
+3. Develop assigned components independently.
+4. Use mock dependencies where necessary.
+5. Execute relevant independent unit tests.
+6. Document implementation decisions and maintain the AI Tool Use Log.
+
+All four members may work in parallel during this phase.
+
+Lecturer clarification is not a prerequisite for authorized Category A activities.
+
+### 15.3 Phase 2 — Provisional Experimental Implementation
+
+1. Begin authorized Category B implementation.
+2. Investigate provisional technical approaches.
+3. Evaluate the feasibility of reference route generation.
+4. Investigate dataset splitting and equivalent-route leakage.
+5. Test experimental model, loss and optimizer configurations.
+6. Test experimental benchmarking components.
+7. Record findings, limitations and unresolved technical concerns.
+
+Experimental components must remain modular and replaceable.
+
+Experimental results must be clearly distinguished from final coursework results.
+
+### 15.4 Phase 3 — Technical Design Review
+
+Before final integration:
+
+1. Review lecturer feedback, if available.
+2. Review the findings from provisional experiments.
+3. Verify dataset preparation and splitting feasibility.
+4. Resolve outstanding technical decisions.
+5. Review the compatibility of shared interfaces.
+6. Update the shared configuration where necessary.
+7. Review relevant academic and implementation risks.
+8. Obtain team authorization for the applicable Category C activities.
+
+If lecturer clarification remains unavailable, the team must explicitly assess and document the academic risks before proceeding with affected deferred activities.
+
+The absence of lecturer feedback must not be represented as lecturer approval.
+
+### 15.5 Phase 4 — System Integration
 
 Final integration should follow this dependency order:
 
-1. Approve the Shared Interface Agreement.
-2. Establish the shared configuration and dependencies.
-3. Integrate Member 1's data and routing components.
-4. Integrate Member 2's MLP and loss components.
-5. Integrate Member 3's optimizers and training components.
-6. Integrate Member 4's benchmarking and visualization components.
-7. Execute cross-member interface tests.
-8. Execute integration tests.
-9. Execute an end-to-end smoke test.
-10. Perform approved hyperparameter selection.
-11. Run the final benchmark experiments.
-12. Review and document the experimental results.
+1. Integrate Member 1's data and routing components.
+2. Integrate Member 2's MLP and loss components.
+3. Integrate Member 3's optimizers and training components.
+4. Integrate Member 4's benchmarking and visualization components.
+5. Execute cross-member interface tests.
+6. Execute integration tests.
+7. Execute an end-to-end smoke test.
+8. Resolve identified integration errors.
+9. Verify readiness for final benchmark experiments.
 
 Members 1 and 2 may integrate in either order where their components do not depend on each other.
 
-### 15.1 Smoke Test Configuration
+All integrated components must follow the reviewed shared interface contracts.
+
+### 15.6 Smoke Test Configuration
 
 | Setting | Proposed Value |
 |---|---|
@@ -1406,9 +1573,42 @@ Members 1 and 2 may integrate in either order where their components do not depe
 | Model architecture | 400–128–64–100 |
 | Random seed | 42 |
 
-The smoke test verifies system functionality.
+The smoke test verifies system functionality and component compatibility.
+
+The model architecture must match the reviewed shared configuration.
+
+The reduced dataset must satisfy the applicable data contracts.
 
 Smoke test results must be stored separately from final experimental results.
+
+Successful smoke testing does not establish final model performance.
+
+### 15.7 Phase 5 — Final Benchmark Experiments
+
+Final benchmark experiments may begin only after the required technical design and integration reviews have been completed.
+
+1. Perform approved hyperparameter selection, where applicable.
+2. Establish the final experimental configuration.
+3. Verify identical initial model parameters.
+4. Verify consistent experimental conditions.
+5. Execute all five optimizer experiments.
+6. Evaluate final classification performance.
+7. Evaluate route quality and validity.
+8. Generate the required result files and graphs.
+9. Review and document the experimental findings.
+
+The fair comparison requirements defined in Section 9 must be followed.
+
+### 15.8 Phase 6 — Final Documentation and Submission
+
+1. Complete the theoretical and computational complexity analysis.
+2. Interpret the experimental results.
+3. Document limitations and unresolved failures.
+4. Complete the required coursework report.
+5. Review the source code and supporting documentation.
+6. Complete the AI Tool Use Log.
+7. Verify all official coursework submission requirements.
+8. Obtain final team agreement before submission.
 
 ---
 
@@ -1490,69 +1690,167 @@ No arbitrary minimum classification accuracy is imposed by this agreement.
 
 ---
 
+
 ## 18. Git Collaboration Agreement
 
 All members must work on their assigned feature branches.
 
-Direct development commits to the main branch should be avoided.
+Direct development commits to the main branch must be avoided.
 
 Changes must be integrated through reviewed pull requests.
 
+All development activities must follow the authorization requirements defined in Section 13 and the Revised Development Plan.
+
 ### 18.1 Branch Assignments
 
-```text
-main
-feature/data-routing
-feature/mlp-model
-feature/optimizers
-feature/benchmarking
-```
+| Branch | Responsible Member |
+|---|---|
+| `main` | Shared integration branch |
+| `feature/data-routing` | Member 1 |
+| `feature/mlp-model` | Member 2 |
+| `feature/optimizers` | Member 3 |
+| `feature/benchmarking` | Member 4 |
+| `docs/shared-interface-agreement` | Member 1, with team review |
 
-The proposed documentation branch is:
+Members must not modify another member's assigned branch without coordination.
 
-```text
-docs/shared-interface-agreement
-```
+### 18.2 Documentation Baseline
 
-### 18.2 Pull Request Requirements
+Before authorized implementation begins:
 
-- [ ] Correct feature branch used.
-- [ ] Related GitHub Issue linked.
-- [ ] Assigned functionality completed.
-- [ ] Relevant unit tests passed.
-- [ ] Shared interfaces followed.
-- [ ] No unrelated files modified.
-- [ ] No virtual environments committed.
-- [ ] No temporary files committed.
-- [ ] No credentials or secrets committed.
-- [ ] Relevant documentation updated.
-- [ ] AI Tool Use Log updated.
-- [ ] At least one other member reviewed the changes.
+1. Review the Shared Interface Agreement.
+2. Review the Lecture-Based Technical Review.
+3. Review the Revised Development Plan.
+4. Resolve outstanding documentation review concerns.
+5. Update the relevant GitHub Issues.
+6. Obtain team agreement on the authorized development scope.
+7. Merge the reviewed documentation pull request into `main`.
+8. Synchronize all feature branches with the updated `main` branch.
 
-Members must resolve merge conflicts before merging.
+The reviewed documentation baseline does not constitute formal lecturer approval of unresolved technical decisions.
+
+### 18.3 Development Workflow
+
+Each member must:
+
+1. Confirm that the assigned implementation activity is authorized.
+2. Synchronize the assigned feature branch with the reviewed baseline.
+3. Select an authorized task from the assigned GitHub Issue.
+4. Implement the assigned functionality.
+5. Execute relevant independent tests.
+6. Update the required documentation and AI Tool Use Log.
+7. Commit changes with descriptive commit messages.
+8. Push changes to the assigned remote feature branch.
+9. Create a pull request when the relevant implementation scope is ready for review.
+10. Resolve review feedback and merge conflicts.
+11. Merge changes only after the applicable review and approval requirements have been satisfied.
 
 Members must coordinate changes to shared files with the responsible owner.
 
 Force-pushing shared branches should be avoided.
 
+### 18.4 GitHub Project Board Workflow
+
+| Status | Meaning |
+|---|---|
+| Backlog | Task identified but not yet ready for authorized implementation |
+| Ready | Task reviewed and authorized for implementation |
+| In progress | Authorized implementation is currently underway |
+| In review | Relevant implementation is ready for review |
+| Done | All applicable acceptance criteria have been satisfied |
+
+Members must keep their assigned GitHub Issues and Project Board statuses consistent with actual development progress.
+
+Completion of Category A activities alone does not constitute completion of an entire member's assigned issue.
+
+An issue must not be closed while required Category B or Category C activities remain incomplete.
+
+### 18.5 Pull Request Requirements
+
+- [ ] Correct feature branch used.
+- [ ] Related GitHub Issue linked.
+- [ ] Implementation scope authorized.
+- [ ] Assigned functionality within the pull request scope completed.
+- [ ] Relevant unit tests passed.
+- [ ] Shared interfaces followed.
+- [ ] Provisional experimental changes clearly identified.
+- [ ] No unrelated files modified.
+- [ ] No virtual environments committed.
+- [ ] No temporary files committed.
+- [ ] No credentials or secrets committed.
+- [ ] No mock results presented as final experimental results.
+- [ ] Relevant documentation updated.
+- [ ] AI Tool Use Log updated.
+- [ ] At least one other member reviewed and approved the changes.
+- [ ] Outstanding review concerns resolved.
+- [ ] Merge conflicts resolved.
+
+Additional team approval must be obtained where changes affect shared interfaces or unresolved technical decisions.
+
+### 18.6 Collaboration Restrictions
+
+Members must not:
+
+- Begin unauthorized implementation activities.
+- Merge unreviewed changes into `main`.
+- Modify shared interfaces without team approval.
+- Close incomplete GitHub Issues.
+- Treat provisional experimental components as finalized components.
+- Overwrite another member's work without coordination.
+- Claim lecturer approval that has not been received.
+
+All members must follow the Change Management procedure defined in Section 23 when proposing changes to shared technical contracts.
+
 ---
+
 
 ## 19. Shared File Ownership
 
+Shared files and directories must have clearly identified owners to minimize conflicting changes and maintain consistency across the project.
+
 | File or Directory | Responsible Member |
 |---|---|
-| README.md | Member 1 |
-| requirements.txt | Member 1, with team input |
-| src/config.py | Member 1 |
-| src/main.py | Member 4 |
-| docs/SHARED_INTERFACE_AGREEMENT.md | Member 1 |
+| `README.md` | Member 1 |
+| `requirements.txt` | Member 1, with team input |
+| `src/config.py` | Member 1 |
+| `src/main.py` | Member 4 |
+| `docs/SHARED_INTERFACE_AGREEMENT.md` | Member 1, with team review |
+| `docs/LECTURE_BASED_TECHNICAL_REVIEW.md` | Member 1, with team input |
+| `docs/REVISED_DEVELOPMENT_PLAN.md` | Member 1, with team approval |
 | Individual test files | Assigned component owner |
 | Shared interface tests | Member 1, with team input |
 | Integration and end-to-end tests | Member 4, with team input |
-| results/ | Member 4 |
-| report/ | All members |
+| `results/` | Member 4 |
+| `report/` | All members |
 
-Ownership represents responsibility for coordinating changes. It does not prevent approved contributions from other members.
+### 19.1 Ownership Responsibilities
+
+The responsible owner must:
+
+- Coordinate changes to assigned shared files.
+- Maintain consistency with the reviewed documentation baseline.
+- Communicate proposed changes to affected team members.
+- Ensure that approved changes are reflected in the relevant documentation.
+- Prevent unauthorized changes to shared technical contracts.
+- Resolve inconsistencies through team discussion and review.
+
+### 19.2 Documentation Maintenance
+
+The three shared planning documents must remain consistent throughout development.
+
+Changes arising from lecturer feedback, experimental findings or team decisions must be reflected in the relevant documents and GitHub Issues.
+
+All members must contribute relevant technical information concerning their assigned responsibilities.
+
+### 19.3 Ownership Limitations
+
+Ownership represents responsibility for coordinating changes.
+
+It does not prevent approved contributions from other members.
+
+File ownership does not authorize unilateral changes to shared interfaces, development policies or unresolved technical decisions.
+
+All changes affecting shared contracts must follow the Change Management procedure defined in Section 23.
 
 ---
 
@@ -1609,16 +1907,78 @@ These limitations must be acknowledged in the final analysis.
 
 ---
 
+
 ## 22. Pending Lecturer Confirmation
 
-The following decisions remain provisional:
+The following technical decisions remain provisional and are awaiting lecturer clarification.
+
+### 22.1 Outstanding Technical Decisions
 
 - [ ] Whether next-unvisited-city classification is an acceptable MLP formulation.
 - [ ] Whether Nearest Neighbor and 2-opt may be used to generate reference training labels.
 - [ ] Whether different starting cities are sufficient or additional synthetic datasets should be generated.
 - [ ] Whether PyTorch built-in optimizers are acceptable or manual optimizer implementations are required.
 
+These decisions must not be represented as formally approved by the lecturer.
+
+### 22.2 Current Proposed Approach
+
+| Technical Decision | Proposed Approach | Status |
+|---|---|---|
+| MLP problem formulation | Next-unvisited-city classification | Provisional |
+| Reference route generation | Nearest Neighbor and 2-opt | Provisional |
+| Dataset generation | Multiple starting cities with feasibility and leakage analysis | Provisional |
+| Optimizer implementation | PyTorch built-in optimizers through a modular optimizer interface | Provisional |
+
+The theoretical justification and limitations of these approaches are documented in `LECTURE_BASED_TECHNICAL_REVIEW.md`.
+
+### 22.3 Development While Awaiting Lecturer Clarification
+
+The absence of lecturer clarification does not require all development activities to remain suspended.
+
+Following team agreement and establishment of the reviewed documentation baseline:
+
+- Category A activities may begin within the authorized low-risk scope.
+- Category B activities may begin within an agreed experimental scope.
+- Experimental components must remain modular, configurable and replaceable.
+- Category C activities must remain deferred until their relevant authorization requirements have been satisfied.
+
+The detailed implementation categories and authorization requirements are defined in Section 13 and `REVISED_DEVELOPMENT_PLAN.md`.
+
+### 22.4 Handling Lecturer Feedback
+
+When lecturer feedback becomes available, the team must:
+
+1. Record the received clarification.
+2. Identify the affected technical decisions.
+3. Identify the affected members, components and shared interfaces.
+4. Assess the impact on existing implementations.
+5. Discuss and agree on the required changes.
+6. Update the relevant shared documentation.
+7. Update the affected GitHub Issues.
+8. Modify the affected implementations where necessary.
+9. Repeat the relevant unit, interface and integration tests.
+
 The agreement must be revised if lecturer feedback changes the proposed approach.
+
+All changes must follow the Change Management procedure defined in Section 23.
+
+### 22.5 Procedure if Lecturer Clarification Remains Unavailable
+
+If lecturer clarification remains unavailable during the technical design review, the team must:
+
+- Review the official coursework assessment brief.
+- Review the relevant lecture materials.
+- Evaluate findings from provisional experiments.
+- Identify unresolved technical and academic risks.
+- Document the justification for the selected approach.
+- Obtain explicit team agreement before proceeding with affected deferred activities.
+
+Team agreement does not replace formal lecturer approval.
+
+Any subsequent lecturer instructions must take precedence over conflicting provisional team decisions.
+
+The absence of a lecturer response must never be interpreted as automatic approval.
 
 ---
 
@@ -1636,25 +1996,162 @@ Approved changes must be reflected in this document and the affected GitHub Issu
 
 ---
 
+
 ## 24. Team Approval
 
-| Member | Review Status |
-|---|---|
-| Member 1 | Pending |
-| Member 2 — Tharani | Pending |
-| Member 3 — Jayen | Pending |
-| Member 4 — Nadun | Pending |
+This document remains provisional until the required team reviews have been completed and the applicable development scope has been agreed upon.
 
-This document must remain provisional until the required technical decisions have been reviewed and approved.
+### 24.1 Documents Requiring Team Review
+
+All four members must review the following documents:
+
+- `SHARED_INTERFACE_AGREEMENT.md`
+- `LECTURE_BASED_TECHNICAL_REVIEW.md`
+- `REVISED_DEVELOPMENT_PLAN.md`
+
+Members must review their assigned responsibilities, shared interfaces, implementation categories, dependencies and authorization requirements.
+
+### 24.2 Current Team Review Status
+
+| Member | Review Status | Final Agreement |
+|---|---|---|
+| Member 1 | Initial self-review completed; revised documents pending final review | Pending |
+| Member 2 — Tharani | Pending | Pending |
+| Member 3 — Jayen | Pending | Pending |
+| Member 4 — Nadun | Pending | Pending |
+
+Review statuses must be updated only when the corresponding review or agreement has actually been completed.
+
+### 24.3 Team Approval Requirements
+
+Before establishing the reviewed documentation baseline, all members must:
+
+- Review the three shared planning documents.
+- Confirm their assigned responsibilities.
+- Review the applicable shared technical interfaces.
+- Review their assigned implementation categories.
+- Identify technical concerns and implementation risks.
+- Communicate required changes.
+- Resolve outstanding review concerns.
+- Confirm agreement on the authorized development scope.
+
+Team agreement must be recorded through GitHub review comments, pull request approvals or another documented team decision.
+
+### 24.4 Development Authorization Status
+
+| Development Category | Current Status |
+|---|---|
+| Category A — Low-risk independent implementation | Pending team authorization |
+| Category B — Provisional experimental implementation | Pending team authorization |
+| Category C — Deferred implementation and final experiments | Deferred |
+
+Category A and Category B activities may begin only after the applicable authorization requirements have been satisfied and the reviewed documentation baseline has been established.
+
+Category C activities require additional technical design review, dependency verification, testing and explicit team authorization.
+
+### 24.5 Documentation Baseline Approval
+
+The documentation pull request must remain open until the required reviews have been completed and outstanding concerns have been resolved.
+
+Following documented team agreement, the reviewed documentation may be merged into the main branch.
+
+All members must synchronize their assigned feature branches with the reviewed documentation baseline before beginning authorized implementation.
+
+### 24.6 Limitations of Team Approval
+
+Team approval establishes an agreed development baseline.
+
+It does not:
+
+- Constitute formal lecturer approval.
+- Automatically resolve outstanding technical decisions.
+- Authorize all deferred implementation activities.
+- Establish the correctness of untested components.
+- Authorize final benchmark experiments before the required design and integration reviews.
+
+Unresolved technical decisions must remain explicitly identified as provisional until appropriately reviewed and resolved.
+
+### 24.7 Approval Record Maintenance
+
+The approval record must be updated whenever:
+
+- A member completes a document review.
+- A member confirms agreement on the development scope.
+- An implementation category receives authorization.
+- Lecturer clarification affects an existing decision.
+- A significant technical change requires renewed team approval.
+
+Approval records must reflect actual decisions and must not contain assumed or unverified approvals.
 
 ---
+
 
 ## 25. Version History
 
 | Version | Description | Status |
 |---|---|---|
 | 0.1 | Initial consolidated Shared Interface Agreement | Provisional |
+| 0.2 | Revised agreement aligned with the Lecture-Based Technical Review and Revised Development Plan | Provisional — Pending Team Approval and Lecturer Clarification |
+
+### 25.1 Version 0.2 Revision Summary
+
+The following sections were updated:
+
+- Document header and version information.
+- Section 1 — Purpose.
+- Section 4 — Repository Structure.
+- Section 13 — Independent Development Agreement.
+- Section 15 — Development and Integration Order.
+- Section 18 — Git Collaboration Agreement.
+- Section 19 — Shared File Ownership.
+- Section 22 — Pending Lecturer Confirmation.
+- Section 24 — Team Approval.
+- Section 25 — Version History.
+
+### 25.2 Main Changes
+
+Version 0.2 introduces:
+
+- References to the supporting planning documents.
+- Category A, B and C implementation classifications.
+- Development authorization requirements.
+- Revised development and integration phases.
+- Documentation baseline approval requirements.
+- Updated GitHub collaboration procedures.
+- Updated shared file ownership responsibilities.
+- Procedures for development while awaiting lecturer clarification.
+- Updated team review and approval requirements.
+
+### 25.3 Technical Contract Preservation
+
+Version 0.2 primarily updates development policies, coordination procedures and authorization requirements.
+
+Existing technical contracts remain unchanged, including:
+
+- Distance matrix requirements.
+- Data types and feature dimensions.
+- Function signatures.
+- Model input and output contracts.
+- Optimizer interfaces.
+- Shared configuration values.
+- Experimental result schemas.
+- Evaluation metrics.
+- Testing and acceptance requirements.
+
+Unresolved technical decisions remain provisional.
+
+### 25.4 Future Revisions
+
+Subsequent revisions must record:
+
+- The updated document version.
+- The reason for the revision.
+- Affected technical contracts or development policies.
+- Relevant lecturer feedback or team decisions.
+- Required implementation and testing changes.
+- Applicable approval status.
+
+All revisions must follow the Change Management procedure defined in Section 23.
 
 ---
-
-**End of Shared Interface Agreement — Version 0.1**
+**End of Shared Interface Agreement — Version 0.2**
