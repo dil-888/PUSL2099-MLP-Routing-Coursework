@@ -4,16 +4,34 @@
 
 ## 1. Mathematical Problem Formulation
 
-The routing problem is formulated as a Travelling Salesman Problem (TSP) involving 100 cities represented by a symmetric distance matrix D.
+The routing problem is formulated as a Travelling Salesman Problem (TSP) involving n = 100 cities.
 
-The objective is to construct a complete tour that visits every city exactly once before returning to the starting city, while minimizing the total route distance.
+Let:
 
-The total distance is calculated by summing the distances between consecutive cities, including the final return to the starting city.
+- V = {0, 1, ..., n − 1} represent the set of cities.
+- D represent the symmetric n × n distance matrix.
+- d(i,j) represent the distance between cities i and j.
+- R = (v₀, v₁, ..., vₙ) represent a complete route.
 
-The proposed approach transforms the routing problem into a supervised next-city classification task using reference routes generated through Nearest Neighbor and 2-opt optimization.
+### Objective Function
 
-The classification objective is a surrogate for the original distance minimization objective and does not guarantee a globally optimal solution.
+Minimize the total route distance:
 
+L(R) = Σᵢ₌₀ⁿ⁻¹ d(vᵢ, vᵢ₊₁)
+
+### Constraints
+
+1. vₙ = v₀: The route must return to its starting city.
+2. Every city must appear exactly once before the final return.
+3. d(i,j) ≥ 0: All distances must be non-negative.
+4. d(i,j) = d(j,i): The distance matrix must be symmetric.
+5. d(i,i) = 0: The distance from a city to itself must be zero.
+
+### Selected Approach
+
+The routing problem is transformed into a supervised next-city classification task using reference routes generated through Nearest Neighbor and 2-opt optimization.
+
+The classification objective is a surrogate for the original distance minimization objective. Therefore, the proposed approach does not guarantee a globally optimal solution.
 ## 2. Dataset Description and Preprocessing
 
 The supplied dataset, `tsp_data_100_distance_matrix.csv`, contains pairwise distances between 100 cities.
@@ -35,6 +53,24 @@ The distance matrix is validated to ensure correct dimensions, finite numerical 
 Maximum value normalization is applied by dividing each distance by the maximum matrix value, 126.80. This transforms the distance values into the range [0, 1].
 
 The normalized matrix is converted to float32 for feature encoding. The original float64 distance matrix is retained for reference route generation and distance evaluation.
+
+### Normalization Formula
+
+D_norm(i,j) = D(i,j) / D_max
+
+Where:
+
+- D(i,j) is the original distance between cities i and j.
+- D_max = 126.80 is the maximum distance in the supplied matrix.
+- D_norm(i,j) is the normalized distance.
+
+For example:
+
+D_norm(0,1) = 83.55 / 126.80 ≈ 0.6589
+
+Maximum value normalization maintains the relative proportions between distances while scaling all values to the range [0, 1].
+
+The original distance matrix is retained for route distance evaluation to avoid reporting distances on the normalized scale.
 
 ## 3. Feature Encoding and Target Labels
 
@@ -58,17 +94,41 @@ Each complete reference route generates 99 classification samples. The final ret
 
 ### 4.1 Nearest Neighbor
 
-The Nearest Neighbor algorithm constructs an initial tour by repeatedly selecting the closest unvisited city.
+The Nearest Neighbor algorithm constructs an initial tour by repeatedly selecting the closest unvisited city (Rosenkrantz et al., 1977).
 
 Equal-distance choices are resolved by selecting the lowest city index. After visiting all cities, the route is completed by returning to the starting city.
 
 ### 4.2 2-opt Optimization
 
-The 2-opt algorithm improves the initial route by examining pairs of edges and reversing route segments when a distance-reducing replacement is identified.
+The 2-opt algorithm improves the initial route by examining pairs of edges and reversing route segments when a distance-reducing replacement is identified (Croes, 1958).
 
 A numerical tolerance of 10⁻⁸ is used when accepting improvements. Optimization continues until no further qualifying improvement is found.
 
 Each of the 100 cities is used as a starting city, producing 100 reference routes.
+
+#### Mathematical Improvement Criterion
+
+Consider two existing edges (a,b) and (c,d).
+
+Original edge distance:
+
+L_old = D(a,b) + D(c,d)
+
+Replacement edge distance:
+
+L_new = D(a,c) + D(b,d)
+
+Distance improvement:
+
+ΔL = L_old − L_new
+
+The segment reversal is accepted only when:
+
+ΔL > 10⁻⁸
+
+Since the distance matrix is symmetric, reversing the internal segment does not change the total distance of its internal edges.
+
+This criterion ensures that each accepted modification reduces the total route distance while preserving route validity and the starting city.
 
 ### 4.3 Experimental Justification
 
@@ -85,6 +145,22 @@ Each of the 100 cities is used as a starting city, producing 100 reference route
 The results demonstrate that 2-opt improved all 100 initial routes. This supports the selection of Nearest Neighbor combined with 2-opt for generating supervised classification labels.
 
 However, these reference routes are heuristic solutions and are not guaranteed to be globally optimal.
+
+### 4.4 Algorithm Selection Justification
+
+An exhaustive search is computationally impractical for a routing problem involving 100 cities because the number of possible tours grows factorially.
+
+Nearest Neighbor was selected because it provides a computationally efficient method for constructing valid initial tours with a time complexity of O(n²).
+
+However, its greedy decision-making strategy does not guarantee a globally optimal solution.
+
+Therefore, 2-opt was selected as a local improvement technique to reduce the total distance of the initial tours.
+
+The combination provides a practical balance between computational efficiency and reference route quality.
+
+The experimental results support this selection, showing a mean per-route distance reduction of 16.30% across 100 reference routes.
+
+These improved routes provide heuristic target labels for supervised MLP training rather than guaranteed optimal solutions.
 
 ## 5. Dataset Splitting and Data Leakage Prevention
 
@@ -230,3 +306,15 @@ The routing implementation has been developed independently using the shared int
 Integration with the actual MLP model, optimizer training procedures and benchmarking components remains necessary.
 
 Final classification accuracy, training loss, execution time and predicted route quality must be obtained from the integrated system before completing the final coursework report.
+
+## 11. References
+
+Rosenkrantz, D.J., Stearns, R.E. and Lewis, P.M. II (1977).
+'An Analysis of Several Heuristics for the Traveling Salesman Problem'.
+SIAM Journal on Computing, 6(3), pp. 563–581.
+https://doi.org/10.1137/0206041
+
+Croes, G.A. (1958).
+'A Method for Solving Traveling-Salesman Problems'.
+Operations Research, 6(6), pp. 791–812.
+https://doi.org/10.1287/opre.6.6.791
