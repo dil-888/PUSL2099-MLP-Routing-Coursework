@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environments and downloaded dependency bundles
+.venv*/
+offline_packages/
