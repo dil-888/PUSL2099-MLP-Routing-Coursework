@@ -1,0 +1,139 @@
+{
+  "num_cities": 100,
+  "train_ratio": 0.7,
+  "val_ratio": 0.15,
+  "test_ratio": 0.15,
+  "normalization_method": "max",
+  "reference_method": "nearest_neighbor_2opt",
+  "input_size": 400,
+  "hidden_sizes": [
+    128,
+    64
+  ],
+  "output_size": 100,
+  "activation": "relu",
+  "loss_function": "cross_entropy",
+  "use_visited_mask": true,
+  "dropout_rate": 0.0,
+  "epochs": 100,
+  "batch_size": 32,
+  "random_seed": 42,
+  "shuffle_train": true,
+  "shuffle_val": false,
+  "shuffle_test": false,
+  "drop_last": false,
+  "early_stopping": false,
+  "num_workers": 0,
+  "device": "cpu",
+  "optimizers": [
+    "sgd",
+    "sgd_momentum",
+    "adam",
+    "rmsprop",
+    "adagrad"
+  ],
+  "optimizer_params": {
+    "sgd": {
+      "lr": 0.01,
+      "momentum": 0.0,
+      "dampening": 0.0,
+      "nesterov": false,
+      "weight_decay": 0.0
+    },
+    "sgd_momentum": {
+      "lr": 0.01,
+      "momentum": 0.9,
+      "dampening": 0.0,
+      "nesterov": false,
+      "weight_decay": 0.0
+    },
+    "adam": {
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0
+    },
+    "rmsprop": {
+      "lr": 0.001,
+      "alpha": 0.99,
+      "eps": 1e-08,
+      "momentum": 0.0,
+      "centered": false,
+      "weight_decay": 0.0
+    },
+    "adagrad": {
+      "lr": 0.01,
+      "eps": 1e-10,
+      "lr_decay": 0.0,
+      "initial_accumulator_value": 0.0,
+      "weight_decay": 0.0
+    }
+  },
+  "learning_rate_candidates": [
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "data_path": "data/tsp_data_100_distance_matrix.csv",
+  "results_dir": "results",
+  "figures_dir": "results/figures",
+  "report_dir": "report",
+  "docs_dir": "docs",
+  "tests_dir": "tests",
+  "timing_unit": "seconds",
+  "include_validation_time": false,
+  "model_architecture": {
+    "input_size": 400,
+    "hidden_sizes": [
+      128,
+      64
+    ],
+    "output_size": 100
+  },
+  "dataset_split_sizes": {
+    "train": {
+      "samples": 6930
+    },
+    "val": {
+      "samples": 1485
+    },
+    "test": {
+      "samples": 1485
+    }
+  },
+  "resolved_device": "cpu",
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "torch_version": "2.15.0+cpu",
+    "numpy_version": "2.5.5",
+    "pandas_version": "3.1.2",
+    "python_version": "3.12.10"
+  },
+  "timing_method": "time.perf_counter; training only; CPU",
+  "training_batch_order": "same seeded DataLoader generator for each optimizer",
+  "initial_weights": "same cloned MLP state for each optimizer",
+  "learning_rate_selection_protocol": "configured optimizer-specific baseline",
+  "failures": [],
+  "route_failures": [],
+  "dataset_split_counts": {
+    "train": {
+      "routes": 70,
+      "distinct_route_groups": 61,
+      "samples": 6930
+    },
+    "val": {
+      "routes": 15,
+      "distinct_route_groups": 15,
+      "samples": 1485
+    },
+    "test": {
+      "routes": 15,
+      "distinct_route_groups": 15,
+      "samples": 1485
+    }
+  }
+}
