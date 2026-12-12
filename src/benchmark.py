@@ -173,7 +173,6 @@ def _validate_inputs(
         missing = sorted({"train", "val", "test"} - set(validated))
         raise ValueError(f"Missing dataset splits: {', '.join(missing)}.")
 
-    # Each state must encode exactly one current city and one start city.
     for split_name, (features, _) in validated.items():
         current = features[:, :100]
         start = features[:, 300:400]
@@ -474,7 +473,7 @@ def run_benchmark(
                     "relative_gap_count": len(gaps),
                 }
             )
-        except Exception as exc:  # Preserve an explicit record for a failed run.
+        except Exception as exc:
             summary["error_message"] = f"{type(exc).__name__}: {exc}"
             results["experiment_config"]["failures"].append(
                 {"optimizer": optimizer_name, "error": summary["error_message"]}
