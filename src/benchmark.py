@@ -6,6 +6,7 @@ import copy
 import json
 import platform
 import random
+import subprocess
 import time
 from pathlib import Path
 
@@ -277,7 +278,37 @@ def _serializable_config(config: dict) -> dict:
             return str(value)
         return value
 
-    return convert(config)
+    snapshot = convert(config)
+    snapshot["learning_rate_scheduling"] = {"enabled": False}
+    return snapshot
+
+
+def _git_provenance() -> dict[str, object]:
+    """Return the source revision and whether its checkout has local edits."""
+
+    repository_root = Path(__file__).resolve().parents[1]
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=repository_root,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        status = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=repository_root,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {"git_commit_id": None, "git_worktree_dirty": None}
+
+    return {
+        "git_commit_id": commit or None,
+        "git_worktree_dirty": bool(status.strip()),
+    }
 
 
 def _fresh_loaders(validated: dict, config: dict) -> dict[str, DataLoader]:
@@ -352,6 +383,7 @@ def run_benchmark(
     }
     results["experiment_config"] = {
         **_serializable_config(settings),
+        **_git_provenance(),
         "model_architecture": model_settings,
         "dataset_split_sizes": {
             name: {"samples": int(len(values[0]))} for name, values in validated.items()
