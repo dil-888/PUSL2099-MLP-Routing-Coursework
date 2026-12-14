@@ -1,0 +1,89 @@
+{
+  "experiment": "B2 optimizer-specific parameter comparison",
+  "dataset": "data/tsp_data_100_distance_matrix.csv",
+  "random_seed": 42,
+  "epochs": 100,
+  "batch_size": 32,
+  "training_samples": 6930,
+  "validation_samples": 1485,
+  "test_data_used": false,
+  "selection_metric": "Highest validation accuracy; lowest validation loss breaks ties",
+  "learning_rates": {
+    "sgd": 0.01,
+    "sgd_momentum": 0.01,
+    "adam": 0.0001,
+    "rmsprop": 0.0001,
+    "adagrad": 0.01
+  },
+  "parameter_candidates": {
+    "sgd": [
+      {
+        "weight_decay": 0.0
+      },
+      {
+        "weight_decay": 0.0001
+      },
+      {
+        "weight_decay": 0.001
+      }
+    ],
+    "sgd_momentum": [
+      {
+        "momentum": 0.0
+      },
+      {
+        "momentum": 0.5
+      },
+      {
+        "momentum": 0.9
+      }
+    ],
+    "adam": [
+      {
+        "betas": [
+          0.8,
+          0.999
+        ]
+      },
+      {
+        "betas": [
+          0.9,
+          0.999
+        ]
+      },
+      {
+        "betas": [
+          0.95,
+          0.999
+        ]
+      }
+    ],
+    "rmsprop": [
+      {
+        "alpha": 0.9
+      },
+      {
+        "alpha": 0.99
+      },
+      {
+        "alpha": 0.999
+      }
+    ],
+    "adagrad": [
+      {
+        "initial_accumulator_value": 0.0
+      },
+      {
+        "initial_accumulator_value": 0.1
+      },
+      {
+        "initial_accumulator_value": 0.5
+      }
+    ]
+  },
+  "initial_weights": "Identical cloned model state for all configurations",
+  "optimizer_state": "Fresh optimizer for every configuration",
+  "training_order": "Same seeded DataLoader generator for every run",
+  "successful_runs": 15,
+  "failed_runs": 0
+}

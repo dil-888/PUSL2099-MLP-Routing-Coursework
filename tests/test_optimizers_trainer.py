@@ -88,7 +88,10 @@ def test_train_model(sample_data):
     assert all(0 <= accuracy <= 1 for accuracy in history["train_accuracy"])
     assert all(0 <= accuracy <= 1 for accuracy in history["val_accuracy"])
 
-    assert all(duration >= 0 for duration in history["epoch_time"])
+    assert all(
+    torch.isfinite(torch.tensor(duration)).item() and duration >= 0
+    for duration in history["epoch_time"]
+)
 
 
 def test_train_model_rejects_invalid_epochs(sample_data):
@@ -401,7 +404,10 @@ def test_training_records_metrics_and_timing(sample_data):
     assert all(0 <= value <= 1 for value in history["train_accuracy"])
     assert all(0 <= value <= 1 for value in history["val_accuracy"])
 
-    assert all(value >= 0 for value in history["epoch_time"])
+    assert all(
+    torch.isfinite(torch.tensor(duration)).item() and duration >= 0
+    for duration in history["epoch_time"]
+)
 
 
 def test_training_epoch_time_excludes_validation(sample_data, monkeypatch):

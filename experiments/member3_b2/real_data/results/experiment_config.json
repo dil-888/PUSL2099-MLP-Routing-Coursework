@@ -1,0 +1,36 @@
+{
+  "experiment": "Member 3 real-data learning-rate sweep",
+  "dataset": "data/tsp_data_100_distance_matrix.csv",
+  "random_seed": 42,
+  "epochs": 100,
+  "batch_size": 32,
+  "optimizers": [
+    "sgd",
+    "sgd_momentum",
+    "adam",
+    "rmsprop",
+    "adagrad"
+  ],
+  "learning_rate_candidates": [
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "training_samples": 6930,
+  "validation_samples": 1485,
+  "model_architecture": {
+    "input_size": 400,
+    "hidden_sizes": [
+      128,
+      64
+    ],
+    "output_size": 100
+  },
+  "initial_weights": "Identical cloned model state for every run",
+  "training_order": "Same seeded DataLoader generator for every run",
+  "optimizer_state": "Fresh optimizer for every configuration",
+  "selection_metric": "Highest validation accuracy; lowest validation loss breaks ties",
+  "test_data_used": false,
+  "successful_runs": 15,
+  "failed_runs": 0
+}
