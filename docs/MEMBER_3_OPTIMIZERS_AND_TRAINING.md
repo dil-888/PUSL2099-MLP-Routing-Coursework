@@ -27,10 +27,10 @@ Copies of parameter dictionaries are made rather than modifying the originals. T
 ## 3. Optimiser Settings
 
 The shared defaults in `src/config.py` are unchanged. The following separate
-configuration was used for the provisional Category C experiment, based on the
-corrected B2 validation results:
+configuration was selected for the final Category C experiment, based on the
+corrected B2 validation results and the team leader's reported approval:
 
-| Optimiser | Shared baseline | B2-selected provisional settings | Selected B2 validation evidence |
+| Optimiser | Shared baseline | B2-selected final settings | Selected B2 validation evidence |
 |---|---|---|---|
 | SGD | `lr=0.01`, `momentum=0.0`, `weight_decay=0.0` | `lr=0.01`, `momentum=0.0`, `weight_decay=0.0` | Epoch 98; accuracy 0.822896; loss 0.583264 |
 | SGD with Momentum | `lr=0.01`, `momentum=0.9`, `weight_decay=0.0` | `lr=0.01`, `momentum=0.9`, `weight_decay=0.0` | Epoch 51; accuracy 0.851852; loss 0.610538 |
@@ -54,9 +54,11 @@ RMSprop uses `eps=1e-8`, `momentum=0.0`, `centered=False`, and
 `weight_decay=0.0`. These retained values were not independently selected by
 the B2 sweeps.
 
-The Category C configuration is provisional and awaits team approval. It is
-recorded in `results/member3_provisional_final/experiment_config.json`; no
-shared defaults were changed.
+The team leader authorized completion after reviewing the Member 3 work, as
+reported by Member 3. The final experiment configuration is recorded in
+`experiments/member3_final/final_experiment_config.json`; the prior provisional
+run remains preserved in `results/member3_provisional_final/`. No shared
+defaults were changed.
 
 ## 4. Update Formulae
 
@@ -126,7 +128,7 @@ Parameter update:
 
 `theta_(t+1) = theta_t - eta * g_t / (sqrt(s_t) + epsilon)`
 
-Selected provisional parameters:
+Selected final parameters:
 
 - alpha = 0.9
 - epsilon = 1e-8
@@ -210,7 +212,7 @@ The mask identifying visited cities is obtained from:
 
 `features[:, 100:200]`
 
-For the provisional comparison, `src/main.py` creates the 70/15/15 route
+For the final comparison, `src/main.py` creates the 70/15/15 route
 splits once using seed 42 and passes the resulting train, validation, and test
 datasets to the benchmark. `src/benchmark.py` starts each optimizer from the
 same cloned initial model state, resets Python, NumPy, and PyTorch seeds, and
@@ -413,21 +415,22 @@ The following individual tests were successfully completed during development:
 
 After these individual tests, the complete project test suite was executed.
 
-The latest full project suite passed **128 tests**. The cross-member tests in
+The latest full project suite passed **129 tests**. The cross-member tests in
 `tests/test_member_integration.py` passed **9 tests**, covering the actual
 generated routing data, Member 2 model/loss/masking, all five optimizers,
 Member 4's benchmark, and the reduced pipeline smoke run. The selection-policy
-tests are in `tests/test_member3_b2_selection.py`.
+tests are in `tests/test_member3_b2_selection.py`. Saved final outputs are
+validated by `tests/test_member_final_experiment_outputs.py`.
 
 ## 10. Remaining Approvals and Limitations
 
-The implementation and provisional experiment are complete in this branch.
-The final configuration remains pending team approval. The provisional
-experiment uses one seed, so it does not estimate run-to-run variation or
-establish statistical significance.
+The implementation and final experiment are complete in this branch. The
+team leader's authorization was reported by Member 3. The final experiment
+uses one seed, so it does not estimate run-to-run variation or establish
+statistical significance.
 
 The saved baseline run in `results/` used the prior configured defaults.
-Training-time comparisons between that run and this provisional run are not
+Training-time comparisons between that run and the final run are not
 controlled because their recorded Python versions and CPU models differ.
 Within-run optimizer comparisons share the same hardware, software versions,
 data splits, seed, initial weights, batch order, model, loss, epoch count, and
@@ -442,15 +445,16 @@ as specified in the Shared Interface Agreement.
 Member 3 provides a generic optimizer factory and shared training and
 evaluation functions for all five optimizers. Cross-member tests exercise the
 actual current interfaces and the full test suite passes. The B2-selected
-configurations have been run as a provisional Category C experiment and are
-awaiting team approval.
+configurations have been run as the final Category C experiment after team
+leader authorization was reported by Member 3.
 
-## 12. Provisional Category C Experiment Results
+## 12. Final Category C Experiment Results
 
 The run used the B2-selected configuration for 100 epochs, batch size 32,
 seed 42, CPU, and the common 70/15/15 data split. All five optimizer runs
 completed successfully. The complete per-epoch history, configuration, route
-evaluation, and plots are saved under `results/member3_provisional_final/`.
+evaluation, and plots are saved under `results/member3_final/`. The earlier
+provisional results remain preserved under `results/member3_provisional_final/`.
 
 The table reports final-epoch test metrics and route evaluation. Test metrics
 are reported for evaluation only; they were not used to revise the selected
@@ -468,7 +472,7 @@ For context, the saved baseline in `results/` used the previous optimizer
 defaults. The following test-set comparison is descriptive and did not affect
 the selected configurations:
 
-| Optimiser | Baseline test accuracy | Provisional test accuracy | Baseline test loss | Provisional test loss |
+| Optimiser | Baseline test accuracy | Final test accuracy | Baseline test loss | Final test loss |
 |---|---:|---:|---:|---:|
 | SGD | 0.819529 | 0.819529 | 0.571613 | 0.571810 |
 | SGD with Momentum | 0.852525 | 0.848485 | 0.816222 | 0.817523 |
@@ -476,7 +480,7 @@ the selected configurations:
 | RMSprop | 0.849158 | 0.868013 | 0.887900 | 0.417678 |
 | AdaGrad | 0.865993 | 0.865993 | 0.409218 | 0.409247 |
 
-The existing baseline and the provisional run record the same dataset path,
+The existing baseline and the final run record the same dataset path,
 split ratios, seed, and split counts, but the saved baseline does not contain
 split membership identifiers or hashes for a direct row-by-row comparison.
 The test figures should therefore be interpreted as a descriptive rerun,
@@ -486,4 +490,8 @@ between runs are not controlled.
 
 The final output contains 500 epoch-history rows (100 for each optimizer),
 five successful benchmark summary rows, and 75 route-evaluation rows. The
-experiment remains provisional pending team approval.
+final output matches the earlier provisional run on final test and route
+metrics; the earlier files were not overwritten. Run the final experiment
+with `experiments/member3_final/run_final_experiment.py`. Its configuration
+and runner preserve the shared defaults and refuse to overwrite existing
+final results.
